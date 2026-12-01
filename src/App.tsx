@@ -39,6 +39,13 @@ import { isRatioBattle } from "./lib/logic";
 import { resolveSeasonKey } from "./lib/seasonKey";
 import type { Match, Protocol, Ratios, SeasonKey, Trio, Winner } from "./types";
 
+// MatchList Loading用のシンプルなコンポーネント
+const MatchListSkeleton = () => (
+  <div className="h-[600px] w-full animate-pulse bg-zinc-900 rounded-xl flex items-center justify-center">
+    <span className="text-zinc-400">Loading stats...</span>
+  </div>
+);
+
 export default function App() {
   const { t } = useT();
   // CSV 一括登録に所有者 uid を渡すため（Firestore ルールが create で要求する）。
@@ -67,13 +74,6 @@ export default function App() {
   const currentRatios: Ratios = RATIO_SETS[currentConfig.ratioVer];
   const isRegistrationAllowed = !currentConfig.isReadOnly;
   const maxRatio = currentConfig.maxRatio;
-
-  // MatchList Loading用のシンプルなコンポーネント
-  const MatchListSkeleton = () => (
-    <div className="h-[600px] w-full animate-pulse bg-zinc-900 rounded-xl flex items-center justify-center">
-      <span className="text-zinc-400">Loading stats...</span>
-    </div>
-  );
 
   // --- Data Hook ---
   // Firestoreのコレクション名は config から取得

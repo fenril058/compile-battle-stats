@@ -21,9 +21,9 @@ jobs:
     timeout-minutes: 30
     permissions:
       security-events: write # upload SARIF results to Security tab
-      id-token: write        # publish results to OpenSSF Scorecard dashboard
-      contents: read         # read repository contents
-      actions: read          # read Actions results for workflow security checks
+      id-token: write # publish results to OpenSSF Scorecard dashboard
+      contents: read # read repository contents
+      actions: read # read Actions results for workflow security checks
 
     steps:
       - name: Checkout
